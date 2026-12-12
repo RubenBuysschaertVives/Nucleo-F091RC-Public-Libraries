@@ -3,6 +3,9 @@
 
 void InitI2C1(void)
 {
+	// Clock voor GPIOB inschakelen.
+	RCC->AHBENR = RCC->AHBENR | RCC_AHBENR_GPIOBEN;
+
 	// Tijdens het communiceren naar 5V-apparaten kan het zijn dat de gewenste snelheid niet bereikt kan worden met de
 	// interne pull-ups... Voorzie dus best externe pull-ups (naar 5V) op PB8 en PB9. Of voorzie een level shifter.
 	
